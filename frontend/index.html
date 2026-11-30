@@ -4,579 +4,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CloudTasks | Task Manager</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #1e293b;
-            min-height: 100vh;
-        }
-
-        header {
-            background: #0f172a;
-            color: white;
-            padding: 25px 8%;
-        }
-
-        header h1 {
-            font-size: 28px;
-        }
-
-        header p {
-            color: #cbd5e1;
-            margin-top: 8px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-            font-size: 20px;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: inherit;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 90px;
-        }
-
-        button {
-            padding: 10px 16px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        button:hover {
-            opacity: 0.85;
-        }
-
-        .primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .secondary {
-            background: #e2e8f0;
-            color: #1e293b;
-        }
-
-        .danger {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-
-        .task {
-            border: 1px solid #e2e8f0;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 15px;
-        }
-
-        .task h3 {
-            margin-bottom: 10px;
-        }
-
-        .task p {
-            color: #64748b;
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-
-        .task-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .status {
-            font-size: 12px;
-            padding: 6px 10px;
-            border-radius: 20px;
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .completed {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-
-        .task small {
-            color: #94a3b8;
-            word-break: break-all;
-        }
-
-        #message {
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-
-        .empty {
-            text-align: center;
-            color: #64748b;
-            padding: 30px;
-        }
-
-        .loading {
-            color: #64748b;
-        }
-
-        @media (max-width: 600px) {
-            header {
-                padding: 20px;
-            }
-
-            .container {
-                margin-top: 20px;
-            }
-
-            .task-top {
-                align-items: flex-start;
-            }
-        }
-    </style>
+    <title>CloudTasks | Serverless Task Manager</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-    <h1>☁ CloudTasks</h1>
-    <p>A serverless task management application powered by AWS</p>
-</header>
+    <div class="app-container">
+        <header class="header">
+            <div class="brand">
+                <div class="logo">C</div>
+                <div>
+                    <h1>CloudTasks</h1>
+                    <p>AWS Serverless Task Manager</p>
+                </div>
+            </div>
+            <span class="status-badge">
+                <span class="status-dot"></span> API Connected
+            </span>
+        </header>
 
-<div class="container">
+        <main>
+            <section class="hero">
+                <p class="eyebrow">SERVERLESS PRODUCTIVITY</p>
+                <h2>Manage your tasks.<br>Keep moving forward.</h2>
+                <p class="hero-description">
+                    A task manager powered by AWS Lambda, API Gateway and DynamoDB.
+                </p>
+            </section>
 
-    <div class="card">
-        <h2 id="formHeading">Create a New Task</h2>
+            <section class="create-section">
+                <h3 id="formHeading">Create a New Task</h3>
 
-        <div id="message"></div>
+                <form id="taskForm">
+                    <input type="hidden" id="taskId">
 
-        <form id="taskForm">
+                    <div class="form-group">
+                        <label for="title">Task Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="What needs to be done?"
+                            required
+                        >
+                    </div>
 
-            <input
-                type="text"
-                id="title"
-                placeholder="Task title"
-                required
-            >
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            rows="3"
+                            placeholder="Add task details..."
+                        ></textarea>
+                    </div>
 
-            <textarea
-                id="description"
-                placeholder="Task description"
-            ></textarea>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="pending">Pending</option>
+                            <option value="in progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
 
-            <select id="status">
-                <option value="pending">Pending</option>
-                <option value="in-progress">In Progress</option>
-                <option value="completed">Completed</option>
-            </select>
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="primary-btn">
+                            Create Task
+                        </button>
+                        <button type="button" id="cancelEdit" class="secondary-btn hidden">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
 
-            <button type="submit" class="primary" id="submitBtn">
-                Create Task
-            </button>
+                <p id="message" class="message"></p>
+            </section>
 
-            <button
-                type="button"
-                class="secondary"
-                id="cancelBtn"
-                style="display:none"
-                onclick="cancelEdit()"
-            >
-                Cancel Edit
-            </button>
+            <section class="tasks-section">
+                <div class="tasks-header">
+                    <div>
+                        <h3>My Tasks</h3>
+                        <p>Track and manage your tasks</p>
+                    </div>
+                    <button id="refreshBtn" class="refresh-btn">
+                        ↻ Refresh
+                    </button>
+                </div>
 
-        </form>
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="in progress">In Progress</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div id="tasksContainer" class="tasks-grid"></div>
+
+                <div id="emptyState" class="empty-state hidden">
+                    <div class="empty-icon">✓</div>
+                    <h3>No tasks found</h3>
+                    <p>Create your first task to get started.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with AWS Lambda · API Gateway · DynamoDB</p>
+        </footer>
     </div>
 
-    <div class="card">
-        <div class="task-top">
-            <h2>My Tasks</h2>
-
-            <button class="secondary" onclick="loadTasks()">
-                ↻ Refresh
-            </button>
-        </div>
-
-        <div id="tasksContainer">
-            <p class="loading">Loading tasks...</p>
-        </div>
-    </div>
-
-</div>
-
-<script>
-
-    // API Gateway URL
-    const API_URL =
-        "https://8lqb50hpoa.execute-api.ap-south-1.amazonaws.com/lambdadeploy";
-
-    let editingTaskId = null;
-
-    // Load all tasks
-    async function loadTasks() {
-
-        const container = document.getElementById("tasksContainer");
-
-        container.innerHTML = '<p class="loading">Loading tasks...</p>';
-
-        try {
-
-            const response = await fetch(`${API_URL}/tasks`);
-
-            if (!response.ok) {
-                throw new Error("Failed to load tasks");
-            }
-
-            const tasks = await response.json();
-
-            displayTasks(tasks);
-
-        } catch (error) {
-
-            container.innerHTML =
-                '<p class="empty">Unable to load tasks. Check API or CORS configuration.</p>';
-
-            showMessage(error.message, true);
-        }
-    }
-
-    // Display tasks
-    function displayTasks(tasks) {
-
-        const container = document.getElementById("tasksContainer");
-
-        container.innerHTML = "";
-
-        if (!tasks || tasks.length === 0) {
-
-            container.innerHTML =
-                '<p class="empty">No tasks found. Create your first task!</p>';
-
-            return;
-        }
-
-        tasks.forEach(task => {
-
-            const title = task.title || task.task || "Untitled Task";
-
-            const description = task.description || "";
-
-            const status = task.status || "pending";
-
-            const taskDiv = document.createElement("div");
-
-            taskDiv.className = "task";
-
-            // Build content safely
-            const heading = document.createElement("h3");
-            heading.textContent = title;
-
-            const desc = document.createElement("p");
-            desc.textContent = description;
-
-            const statusBadge = document.createElement("span");
-            statusBadge.className =
-                "status " + (status === "completed" ? "completed" : "");
-
-            statusBadge.textContent = status;
-
-            const idLabel = document.createElement("small");
-            idLabel.textContent = "Task ID: " + task.ItemID;
-
-            const top = document.createElement("div");
-            top.className = "task-top";
-            top.appendChild(heading);
-            top.appendChild(statusBadge);
-
-            taskDiv.appendChild(top);
-            taskDiv.appendChild(desc);
-            taskDiv.appendChild(idLabel);
-
-            const actions = document.createElement("div");
-            actions.className = "actions";
-
-            // Edit button
-            const editBtn = document.createElement("button");
-            editBtn.className = "secondary";
-            editBtn.textContent = "Edit";
-
-            editBtn.onclick = () => editTask(task);
-
-            // Complete button
-            const completeBtn = document.createElement("button");
-            completeBtn.className = "primary";
-            completeBtn.textContent =
-                status === "completed" ? "Mark Pending" : "Mark Completed";
-
-            completeBtn.onclick = () => toggleStatus(task);
-
-            // Delete button
-            const deleteBtn = document.createElement("button");
-            deleteBtn.className = "danger";
-            deleteBtn.textContent = "Delete";
-
-            deleteBtn.onclick = () => deleteTask(task.ItemID);
-
-            actions.appendChild(editBtn);
-            actions.appendChild(completeBtn);
-            actions.appendChild(deleteBtn);
-
-            taskDiv.appendChild(actions);
-
-            container.appendChild(taskDiv);
-
-        });
-    }
-
-    // Create or update task
-    document.getElementById("taskForm").addEventListener("submit", async function(e) {
-
-        e.preventDefault();
-
-        const title = document.getElementById("title").value.trim();
-
-        const description = document.getElementById("description").value.trim();
-
-        const status = document.getElementById("status").value;
-
-        if (!title) {
-            showMessage("Task title is required.", true);
-            return;
-        }
-
-        const taskData = {
-            title: title,
-            description: description,
-            status: status
-        };
-
-        try {
-
-            let response;
-
-            if (editingTaskId) {
-
-                response = await fetch(`${API_URL}/tasks/${editingTaskId}`, {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(taskData)
-                });
-
-            } else {
-
-                response = await fetch(`${API_URL}/tasks`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(taskData)
-                });
-            }
-
-            if (!response.ok) {
-
-                const result = await response.text();
-
-                throw new Error(result || "Request failed");
-            }
-
-            showMessage(
-                editingTaskId
-                    ? "Task updated successfully!"
-                    : "Task created successfully!"
-            );
-
-            resetForm();
-
-            await loadTasks();
-
-        } catch (error) {
-
-            showMessage("Error: " + error.message, true);
-        }
-
-    });
-
-    // Edit task
-    function editTask(task) {
-
-        editingTaskId = task.ItemID;
-
-        document.getElementById("title").value =
-            task.title || task.task || "";
-
-        document.getElementById("description").value =
-            task.description || "";
-
-        document.getElementById("status").value =
-            task.status || "pending";
-
-        document.getElementById("formHeading").textContent =
-            "Edit Task";
-
-        document.getElementById("submitBtn").textContent =
-            "Update Task";
-
-        document.getElementById("cancelBtn").style.display =
-            "inline-block";
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }
-
-    // Update task status
-    async function toggleStatus(task) {
-
-        const newStatus =
-            task.status === "completed" ? "pending" : "completed";
-
-        try {
-
-            const response = await fetch(`${API_URL}/tasks/${task.ItemID}`, {
-
-                method: "PUT",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    status: newStatus
-                })
-
-            });
-
-            if (!response.ok) {
-                throw new Error("Failed to update task");
-            }
-
-            showMessage("Task status updated!");
-
-            await loadTasks();
-
-        } catch (error) {
-
-            showMessage(error.message, true);
-        }
-    }
-
-    // Delete task
-    async function deleteTask(id) {
-
-        if (!confirm("Are you sure you want to delete this task?")) {
-            return;
-        }
-
-        try {
-
-            const response = await fetch(`${API_URL}/tasks/${id}`, {
-
-                method: "DELETE"
-
-            });
-
-            if (!response.ok) {
-                throw new Error("Failed to delete task");
-            }
-
-            showMessage("Task deleted successfully!");
-
-            await loadTasks();
-
-        } catch (error) {
-
-            showMessage(error.message, true);
-        }
-    }
-
-    // Cancel edit
-    function cancelEdit() {
-
-        resetForm();
-    }
-
-    // Reset form
-    function resetForm() {
-
-        editingTaskId = null;
-
-        document.getElementById("taskForm").reset();
-
-        document.getElementById("formHeading").textContent =
-            "Create a New Task";
-
-        document.getElementById("submitBtn").textContent =
-            "Create Task";
-
-        document.getElementById("cancelBtn").style.display =
-            "none";
-    }
-
-    // Display message
-    function showMessage(message, isError = false) {
-
-        const messageDiv = document.getElementById("message");
-
-        messageDiv.textContent = message;
-
-        messageDiv.style.color = isError ? "#dc2626" : "#15803d";
-
-        setTimeout(() => {
-
-            messageDiv.textContent = "";
-
-        }, 4000);
-    }
-
-    // Load tasks when page opens
-    loadTasks();
-
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>
